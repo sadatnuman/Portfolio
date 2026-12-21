@@ -577,6 +577,7 @@ export default function Home() {
                 {faqs.map((f, i) => (
                   <details
                     key={f.q}
+                    name="faq"
                     open={i === 0}
                     className="reveal group glass rounded-2xl transition-colors open:border-primary/40 hover:border-primary/30"
                   >
