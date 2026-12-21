@@ -260,7 +260,7 @@ export default function Home() {
                 </figure>
                 <div className="absolute -bottom-4 -left-4 glass rounded-xl px-4 py-3 text-xs" aria-hidden="true">
                   <div className="font-mono text-primary">$ whoami</div>
-                  <div className="text-muted-foreground">associate.software.engineer</div>
+                  <div className="text-muted-foreground">Software.Engineer</div>
                 </div>
                 <div className="absolute -top-4 -right-4 glass rounded-xl px-4 py-3 text-xs" aria-hidden="true">
                   <div className="font-mono text-primary">CGPA 3.68</div>
