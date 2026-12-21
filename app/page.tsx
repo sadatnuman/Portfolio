@@ -541,17 +541,63 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FAQ: short, self-contained answers for people and AI answer engines */}
+        {/* FAQ: short, self-contained answers for people and AI answer engines.
+            Answers stay in the HTML (inside <details>) so search engines and AI crawlers can read them. */}
         <section id="faq" aria-labelledby="faq-title" className="relative py-24">
           <div className="mx-auto max-w-6xl px-6">
-            <SectionHeading kicker="FAQ" title="Quick" accent="answers" id="faq-title" />
-            <div className="grid gap-5 md:grid-cols-2">
-              {faqs.map((f) => (
-                <article key={f.q} className="reveal glass rounded-2xl p-6">
-                  <h3 className="font-display text-lg font-semibold">{f.q}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-                </article>
-              ))}
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+              <div className="lg:sticky lg:top-28 lg:self-start">
+                <SectionHeading kicker="FAQ" title="Frequently asked" accent="questions" id="faq-title">
+                  <p className="mt-4 text-muted-foreground">
+                    Quick answers about my role, work, skills and how to reach me.
+                  </p>
+                </SectionHeading>
+                <div className="reveal -mt-6 glass rounded-2xl p-5">
+                  <p className="font-display font-semibold">Still have a question?</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Send me an email or a WhatsApp message.</p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+                    >
+                      <MailIcon className="h-4 w-4" /> Email me
+                    </a>
+                    <a
+                      href={profile.whatsapp}
+                      {...ext}
+                      className="inline-flex items-center gap-2 rounded-xl glass px-4 py-2.5 text-sm font-medium transition-colors hover:bg-surface-elevated"
+                    >
+                      <WhatsappIcon className="h-4 w-4" /> WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {faqs.map((f, i) => (
+                  <details
+                    key={f.q}
+                    open={i === 0}
+                    className="reveal group glass rounded-2xl transition-colors open:border-primary/40 hover:border-primary/30"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-mono text-xs text-primary transition-colors group-open:bg-primary group-open:text-primary-foreground">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="flex-1 font-display text-base font-semibold md:text-lg">{f.q}</h3>
+                      <span
+                        className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-transform duration-300 group-open:rotate-45 group-open:border-primary group-open:text-primary"
+                        aria-hidden="true"
+                      >
+                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <p className="-mt-1 pr-5 pb-5 pl-[4.5rem] text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
