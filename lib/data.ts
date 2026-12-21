@@ -21,7 +21,7 @@ export const profile = {
   phoneHref: "tel:+8801724972425",
   github: "https://github.com/sadatnuman",
   linkedin: "https://www.linkedin.com/in/nazmussadatnuman/",
-  facebook: "https://www.facebook.com/nazmussadat.numan.1",
+  facebook: "https://www.facebook.com/nazmussadatnuman",
   cvId: CV_ID,
   cvView: `https://drive.google.com/file/d/${CV_ID}/view?usp=sharing`,
   cvDownload: `https://drive.google.com/uc?export=download&id=${CV_ID}`,
