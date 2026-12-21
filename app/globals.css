@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Design tokens carried over from the original portfolio */
+:root {
+  --background: oklch(16% 0.025 265);
+  --foreground: oklch(98% 0.005 250);
+  --surface: oklch(21% 0.028 265);
+  --surface-elevated: oklch(25% 0.03 265);
+  --primary: oklch(65% 0.19 255);
+  --primary-foreground: oklch(98% 0.005 250);
+  --primary-glow: oklch(72% 0.18 235);
+  --muted-foreground: oklch(72% 0.02 260);
+  --border: oklch(100% 0 0 / 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-sora), "Poppins", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 60%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@utility bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+}
+@utility glow-blue {
+  box-shadow: 0 0 40px -8px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Reveal on scroll (enabled by JS; content stays visible without JS) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s,
+    transform 0.6s;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.prof-bar {
+  transition: width 1s ease-out;
+}
+
+/* Technology marks */
+.skill-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #f5f7fa;
+  flex-shrink: 0;
+}
+
+/* PDF preview dialog */
+.preview {
+  margin: auto;
+  padding: 0;
+  width: min(960px, calc(100vw - 24px));
+  max-width: none;
+  height: 90dvh;
+  max-height: 94dvh;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+.preview::backdrop {
+  background: rgb(0 0 0 / 75%);
+  backdrop-filter: blur(6px);
+}
+
+.points {
+  list-style: disc;
+  padding-left: 1.1rem;
+}
+.points li + li {
+  margin-top: 0.4rem;
+}
+.points li::marker {
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
