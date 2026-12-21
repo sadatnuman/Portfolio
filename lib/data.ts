@@ -253,6 +253,12 @@ export const education = [
     year: "2021",
     detail: "GPA 5.00 / 5.00",
   },
+  {
+    degree: "Secondary School Certificate (SSC), Science",
+    school: "Pangsha George Govt. Pilot Model High School",
+    year: "2014 – 2019",
+    detail: "GPA 4.61 / 5.00",
+  },
 ];
 
 export const certifications = [
