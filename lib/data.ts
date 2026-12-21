@@ -22,6 +22,10 @@ export const profile = {
   github: "https://github.com/sadatnuman",
   linkedin: "https://www.linkedin.com/in/nazmussadatnuman/",
   facebook: "https://www.facebook.com/nazmussadatnuman",
+  instagram: "https://www.instagram.com/nazmussadatnuman/",
+  x: "https://x.com/sadat_numan2003",
+  whatsapp: "https://wa.me/8801724972425",
+  whatsappLabel: "+880 1724-972425",
   cvId: CV_ID,
   cvView: `https://drive.google.com/file/d/${CV_ID}/view?usp=sharing`,
   cvDownload: `https://drive.google.com/uc?export=download&id=${CV_ID}`,
@@ -305,7 +309,7 @@ export const faqs = [
   },
   {
     q: "How can I contact him?",
-    a: "Email nazmussadatnuman92@gmail.com or call +880 1724-972425. He is also on LinkedIn at linkedin.com/in/nazmussadatnuman and GitHub at github.com/sadatnuman.",
+    a: "Email nazmussadatnuman92@gmail.com, call +880 1724-972425, or message him on WhatsApp at the same number (wa.me/8801724972425). He is also on LinkedIn (linkedin.com/in/nazmussadatnuman), GitHub (github.com/sadatnuman), Facebook, Instagram (@nazmussadatnuman) and X (@sadat_numan2003).",
   },
 ];
 

@@ -32,6 +32,10 @@ export function GET() {
 - Phone: ${profile.phone}
 - LinkedIn: ${profile.linkedin}
 - GitHub: ${profile.github}
+- WhatsApp: ${profile.whatsapp}
+- Facebook: ${profile.facebook}
+- Instagram: ${profile.instagram}
+- X (Twitter): ${profile.x}
 - CV (PDF): ${profile.cvView}
 - Location: ${profile.location}
 

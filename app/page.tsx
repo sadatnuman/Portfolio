@@ -15,12 +15,15 @@ import {
   FacebookIcon,
   GithubIcon,
   GradIcon,
+  InstagramIcon,
   LinkedinIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
   SendIcon,
   UsersIcon,
+  WhatsappIcon,
+  XIcon,
 } from "@/components/icons";
 import {
   academicProjects,
@@ -61,15 +64,18 @@ function Socials({ size = "h-11 w-11", className = "" }: { size?: string; classN
     { href: profile.github, label: "GitHub", Icon: GithubIcon },
     { href: profile.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
     { href: profile.facebook, label: "Facebook", Icon: FacebookIcon },
+    { href: profile.instagram, label: "Instagram", Icon: InstagramIcon },
+    { href: profile.x, label: "X (Twitter)", Icon: XIcon },
+    { href: profile.whatsapp, label: "WhatsApp", Icon: WhatsappIcon },
   ];
   return (
-    <div className={`flex gap-3 ${className}`}>
+    <div className={`flex flex-wrap gap-3 ${className}`}>
       {items.map(({ href, label, Icon }) => (
         <a
           key={label}
           href={href}
           {...ext}
-          aria-label={`${label} profile of ${profile.name}`}
+          aria-label={label === "WhatsApp" ? `Message ${profile.name} on WhatsApp` : `${label} profile of ${profile.name}`}
           className={`flex ${size} items-center justify-center rounded-xl glass text-muted-foreground transition-all hover:-translate-y-1 hover:border-primary/40 hover:text-primary`}
         >
           <Icon />
@@ -560,6 +566,7 @@ export default function Home() {
               {[
                 { href: `mailto:${profile.email}`, Icon: MailIcon, label: "Email", value: profile.email },
                 { href: profile.phoneHref, Icon: PhoneIcon, label: "Phone", value: profile.phone },
+                { href: profile.whatsapp, Icon: WhatsappIcon, label: "WhatsApp", value: profile.whatsappLabel },
                 { href: undefined, Icon: MapPinIcon, label: "Location", value: profile.location },
               ].map(({ href, Icon, label, value }) => {
                 const inner = (
@@ -575,7 +582,7 @@ export default function Home() {
                 );
                 const cls = "reveal group glass flex min-w-0 items-center gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40";
                 return href ? (
-                  <a key={label} href={href} className={cls}>
+                  <a key={label} href={href} className={cls} {...(href.startsWith("http") ? ext : {})}>
                     {inner}
                   </a>
                 ) : (
@@ -584,7 +591,7 @@ export default function Home() {
                   </address>
                 );
               })}
-              <div className="reveal glass rounded-2xl p-5">
+              <div className="reveal glass rounded-2xl p-5 sm:col-span-2">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">Find me on</p>
                 <Socials className="mt-3" />
               </div>
@@ -605,7 +612,7 @@ export default function Home() {
                 {profile.role} · {profile.company}
               </p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <Socials size="h-10 w-10" />
               <a
                 href={`mailto:${profile.email}`}

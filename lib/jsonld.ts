@@ -56,6 +56,10 @@ export function buildJsonLd() {
         image: `${siteUrl}${profile.photo}`,
         email: `mailto:${profile.email}`,
         telephone: "+8801724972425",
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "personal", email: profile.email, telephone: "+8801724972425", availableLanguage: ["English", "Bengali"] },
+          { "@type": "ContactPoint", contactType: "WhatsApp", url: profile.whatsapp, telephone: "+8801724972425" },
+        ],
         jobTitle: profile.role,
         description: profile.summary,
         worksFor: { "@id": orgId },
@@ -97,7 +101,7 @@ export function buildJsonLd() {
           ...skills.flatMap((s) => s.items).slice(0, 30),
         ],
         knowsLanguage: ["English", "Bengali"],
-        sameAs: [profile.github, profile.linkedin, profile.facebook],
+        sameAs: [profile.github, profile.linkedin, profile.facebook, profile.instagram, profile.x],
       },
       ...[...workProjects, ...academicProjects]
         .filter((p) => p.links[0])
