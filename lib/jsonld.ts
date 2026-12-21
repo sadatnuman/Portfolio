@@ -1,15 +1,5 @@
-import {
-  academicProjects,
-  certifications,
-  description,
-  education,
-  faqs,
-  profile,
-  research,
-  siteUrl,
-  skills,
-  workProjects,
-} from "./data";
+import type { Project } from "./data";
+import { academicProjects, certifications, description, education, faqs, profile, research, siteUrl, skills, workProjects } from "./data";
 
 export function buildJsonLd() {
   const personId = `${siteUrl}/#person`;
@@ -57,7 +47,13 @@ export function buildJsonLd() {
         email: `mailto:${profile.email}`,
         telephone: "+8801724972425",
         contactPoint: [
-          { "@type": "ContactPoint", contactType: "personal", email: profile.email, telephone: "+8801724972425", availableLanguage: ["English", "Bengali"] },
+          {
+            "@type": "ContactPoint",
+            contactType: "personal",
+            email: profile.email,
+            telephone: "+8801724972425",
+            availableLanguage: ["English", "Bengali"],
+          },
           { "@type": "ContactPoint", contactType: "WhatsApp", url: profile.whatsapp, telephone: "+8801724972425" },
         ],
         jobTitle: profile.role,
@@ -103,18 +99,7 @@ export function buildJsonLd() {
         knowsLanguage: ["English", "Bengali"],
         sameAs: [profile.github, profile.linkedin, profile.facebook, profile.instagram, profile.x],
       },
-      ...[...workProjects, ...academicProjects]
-        .filter((p) => p.links[0])
-        .map((p) => ({
-          "@type": "CreativeWork",
-          "@id": `${siteUrl}/#${p.slug}`,
-          name: p.title,
-          url: p.links[0].href,
-          abstract: p.points.join(" "),
-          keywords: p.tech.join(", "),
-          creator: { "@id": personId },
-          ...(p.image ? { image: `${siteUrl}${p.image.src}` } : {}),
-        })),
+      ...[...workProjects, ...academicProjects].map((p) => projectNode(p)),
       ...research.map((r, i) => ({
         "@type": "ScholarlyArticle",
         "@id": `${siteUrl}/#research-${i + 1}`,
@@ -132,6 +117,78 @@ export function buildJsonLd() {
           acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       },
+    ],
+  };
+}
+
+const personRef = () => ({ "@id": `${siteUrl}/#person` });
+
+/** Schema.org node for one project, pointing at its case-study page. */
+export function projectNode(p: Project) {
+  const pageUrl = `${siteUrl}/projects/${p.slug}`;
+  const live = p.links.find((l) => !l.href.includes("github.com"));
+  const repo = p.links.find((l) => l.href.includes("github.com"));
+  const base = {
+    "@type": p.schemaType,
+    "@id": `${pageUrl}#project`,
+    name: p.title,
+    description: p.summary,
+    url: live?.href ?? pageUrl,
+    mainEntityOfPage: pageUrl,
+    keywords: p.tech.join(", "),
+    creator: personRef(),
+    author: personRef(),
+    ...(p.year ? { dateCreated: p.year } : {}),
+    ...(p.image ? { image: `${siteUrl}${p.image.src}` } : {}),
+    ...(p.kind === "work" ? { publisher: { "@id": `${siteUrl}/#byte-innovations` } } : {}),
+  };
+  if (p.schemaType === "SoftwareApplication") {
+    return {
+      ...base,
+      applicationCategory: p.slug === "ev-charging-tracker" ? "UtilitiesApplication" : "BusinessApplication",
+      operatingSystem: p.slug === "ev-charging-tracker" ? "Android, Web" : "Web",
+    };
+  }
+  if (p.schemaType === "SoftwareSourceCode") {
+    return { ...base, ...(repo ? { codeRepository: repo.href } : {}), programmingLanguage: p.tech.slice(0, 3) };
+  }
+  return base;
+}
+
+export function buildProjectJsonLd(p: Project) {
+  const pageUrl = `${siteUrl}/projects/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageUrl,
+        url: pageUrl,
+        name: `${p.title} | ${profile.name}`,
+        description: p.summary,
+        inLanguage: "en",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${pageUrl}#project` },
+        author: personRef(),
+        dateModified: new Date().toISOString(),
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: p.kind === "work" ? "Work" : "Projects",
+            item: `${siteUrl}/#${p.kind === "work" ? "experience" : "projects"}`,
+          },
+          { "@type": "ListItem", position: 3, name: p.title, item: pageUrl },
+        ],
+      },
+      projectNode(p),
+      { "@type": "Person", "@id": `${siteUrl}/#person`, name: profile.name, url: siteUrl, jobTitle: profile.role },
     ],
   };
 }

@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
   // Hide the Next.js "N" dev badge in `npm run dev` (it never shows on the live site).
   devIndicators: false,
   images: { formats: ["image/avif", "image/webp"] },
+  // Short, shareable CV link: /cv opens the PDF on Google Drive.
+  async redirects() {
+    return [
+      {
+        source: "/cv",
+        destination: "https://drive.google.com/file/d/1evLbSPrZdb4IKjsPAWE_IbuGHNQezZaS/view?usp=sharing",
+        permanent: false,
+      },
+      { source: "/resume", destination: "/cv", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

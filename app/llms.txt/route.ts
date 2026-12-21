@@ -1,15 +1,4 @@
-import {
-  academicProjects,
-  certificates,
-  education,
-  faqs,
-  profile,
-  research,
-  roles,
-  siteUrl,
-  skills,
-  workProjects,
-} from "@/lib/data";
+import { academicProjects, certificates, education, faqs, profile, research, roles, siteUrl, skills, workProjects } from "@/lib/data";
 
 export const dynamic = "force-static";
 
@@ -18,6 +7,9 @@ export function GET() {
   const project = (p: (typeof workProjects)[number]) =>
     [
       `### ${p.title}${p.status ? ` (${p.status})` : ""}`,
+      `- Case study: ${siteUrl}/projects/${p.slug}`,
+      `- Summary: ${p.summary}`,
+      `- Role: ${p.role}`,
       ...p.links.map((l) => `- ${l.label}: ${l.href}`),
       `- Technologies: ${p.tech.join(", ")}`,
       ...p.points.map((pt) => `- ${pt}`),
@@ -36,7 +28,7 @@ export function GET() {
 - Facebook: ${profile.facebook}
 - Instagram: ${profile.instagram}
 - X (Twitter): ${profile.x}
-- CV (PDF): ${profile.cvView}
+- CV (PDF): ${siteUrl}/cv (redirects to ${profile.cvView})
 - Location: ${profile.location}
 
 ## Summary

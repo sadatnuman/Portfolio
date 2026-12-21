@@ -59,7 +59,11 @@ export default function PreviewButton({ fileId, title, className, children }: Pr
           </div>
         </div>
         {opened ? (
-          <iframe className="min-h-0 w-full flex-1 border-0 bg-white" src={`https://drive.google.com/file/d/${fileId}/preview`} title={title} />
+          <iframe
+            className="min-h-0 w-full flex-1 border-0 bg-white"
+            src={`https://drive.google.com/file/d/${fileId}/preview`}
+            title={title}
+          />
         ) : null}
         <p className="px-4 py-2.5 text-xs text-muted-foreground">If the preview does not load, use Download or Open in Drive.</p>
       </dialog>

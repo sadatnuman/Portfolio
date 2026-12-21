@@ -2,9 +2,7 @@
 
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
 ).replace(/\/$/, "");
 
 const CV_ID = "1evLbSPrZdb4IKjsPAWE_IbuGHNQezZaS";
@@ -39,6 +37,15 @@ export const description =
 
 export type Project = {
   slug: string;
+  /** One sentence used for the card, meta description and AI answers. */
+  summary: string;
+  role: string;
+  context: string;
+  year?: string;
+  kind: "work" | "academic";
+  schemaType: "SoftwareApplication" | "WebSite" | "SoftwareSourceCode";
+  /** Detail sections shown on the project page. */
+  features?: { title: string; items: string[] }[];
   title: string;
   category: string;
   highlights: string[];
@@ -72,20 +79,95 @@ export const roles = [
 export const workProjects: Project[] = [
   {
     slug: "expert-ats",
+    summary:
+      "Expert ATS is a recruitment platform for companies in Bangladesh that MD. Nazmus Sadat Numan designed, built and deployed at Byte Innovations; it went live on 10 November 2026.",
+    role: "Full-stack engineer, from design to deployment",
+    context: "Byte Innovations product",
+    year: "2026",
+    kind: "work",
+    schemaType: "SoftwareApplication",
+    features: [
+      {
+        title: "What the product does",
+        items: [
+          "Branded career pages and a public job board, with source tracking for LinkedIn, Bdjobs, Facebook and referrals.",
+          "A hiring pipeline board where recruiters move candidates between stages, with interview panels and scorecards.",
+          "AI-assisted CV reading that scores CVs against a rubric and points to the matching lines; recruiters make every shortlist, reject and hire decision.",
+          "Interview scheduling, online assessments and collected feedback.",
+          "Offers and onboarding with approvals and onboarding tasks for new hires.",
+          "Funnel, time-to-hire and source reports.",
+          "English and Bangla, salaries in Taka, and local fields such as CGPA and district.",
+        ],
+      },
+      {
+        title: "Engineering and delivery",
+        items: [
+          "Next.js, React and TypeScript frontend with Tailwind CSS; NestJS API with PostgreSQL and Prisma.",
+          "Google Gemini for AI-assisted CV reading and advisory candidate matching.",
+          "Jenkins pipeline, Cloudflare and DigitalOcean; deployed and taken live by me.",
+        ],
+      },
+    ],
     category: "Professional · Live",
     highlights: ["Recruitment Platform", "English & Bangla", "AI-assisted CV Reading", "Self-deployed"],
     title: "Expert ATS",
     status: "Live",
     links: [{ label: "expertats.com", href: "https://www.expertats.com/" }],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "PostgreSQL", "Prisma", "Google Gemini", "Jenkins", "Cloudflare", "DigitalOcean"],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "Google Gemini",
+      "Jenkins",
+      "Cloudflare",
+      "DigitalOcean",
+    ],
     points: [
       "Designed and built the whole recruitment platform for companies in Bangladesh: career pages, a public job board, hiring pipeline, interviews, offers and onboarding, in English and Bangla.",
       "Added AI-assisted CV reading and advisory candidate matching in which recruiters make every decision; deployed the product myself and took it live on 10 November 2026.",
     ],
-    image: { src: "/images/expert-ats.webp", alt: "Expert ATS: hire faster with one workspace for jobs, candidates and interviews", width: 1200, height: 630 },
+    image: {
+      src: "/images/expert-ats.webp",
+      alt: "Expert ATS: hire faster with one workspace for jobs, candidates and interviews",
+      width: 1200,
+      height: 630,
+    },
   },
   {
     slug: "shochol-hrms",
+    summary:
+      "SHOCHOL HRMS is Byte Innovations' HR system for growing companies; Sadat Numan redesigned it and extended it for many client companies, adding attendance, leave, payroll with Bangladesh income tax and certificates.",
+    role: "Full-stack engineer, redesign and extension",
+    context: "Byte Innovations product",
+    year: "2026",
+    kind: "work",
+    schemaType: "SoftwareApplication",
+    features: [
+      {
+        title: "What I added",
+        items: [
+          "Client onboarding so the system serves many client companies.",
+          "Office, hybrid and remote attendance with a location check.",
+          "A multi-step leave workflow with approvals.",
+          "Payroll with Bangladesh income-tax calculation, payslips and Excel import.",
+          "Certificate requests that produce branded PDFs, and email notifications.",
+        ],
+      },
+      {
+        title: "What the product offers",
+        items: [
+          "Staff clock in from any phone within a set office radius, with daily records and monthly reports.",
+          "Leave requests, manager approvals and live balances, including half-day leave.",
+          "Monthly salary calculation with deductions, slab-based income tax and payslip PDFs.",
+          "Employment, visa and experience letters issued as PDFs once approved.",
+          "Employee records, role-based access, self-service and announcements.",
+        ],
+      },
+    ],
     category: "Professional · Redesign & Extension",
     highlights: ["Multi-company HRMS", "Location-checked Attendance", "Payroll & Income Tax", "Branded PDFs"],
     title: "SHOCHOL HRMS",
@@ -96,10 +178,33 @@ export const workProjects: Project[] = [
       "Redesigned an existing HR system and extended it for many client companies, with client onboarding, office, hybrid and remote attendance with a location check, and a multi-step leave workflow.",
       "Built payroll with Bangladesh income-tax calculation, payslips, Excel import, certificate requests with branded PDFs, and email notifications.",
     ],
-    image: { src: "/images/shochol.webp", alt: "SHOCHOL HRMS by Byte Innovations: a simpler way to a stronger workplace", width: 1400, height: 559 },
+    image: {
+      src: "/images/shochol.webp",
+      alt: "SHOCHOL HRMS by Byte Innovations: a simpler way to a stronger workplace",
+      width: 1400,
+      height: 559,
+    },
   },
   {
     slug: "byte-innovations-website",
+    summary:
+      "The Byte Innovations corporate website, implemented by Sadat Numan from the UI/UX team's Figma designs, with live job listings, CV uploads, contact forms, Google Analytics and SEO.",
+    role: "Web developer, Figma to production",
+    context: "Byte Innovations company website",
+    year: "2026",
+    kind: "work",
+    schemaType: "WebSite",
+    features: [
+      {
+        title: "What I built",
+        items: [
+          "The full responsive website from Figma: home, services, products, contact and career pages.",
+          "Live job listings stored in MongoDB Atlas, and career applications with CV upload.",
+          "Validated contact forms that deliver enquiries to the company by email through Nodemailer.",
+          "Google Analytics and on-page SEO; deployed on Vercel.",
+        ],
+      },
+    ],
     category: "Professional · Live",
     highlights: ["Figma to Code", "Career Portal", "CV Uploads", "Google Analytics & SEO"],
     title: "Byte Innovations corporate website",
@@ -110,10 +215,32 @@ export const workProjects: Project[] = [
       "Implemented the full responsive website from the UI/UX team’s Figma designs, including service, product, contact and career pages, Google Analytics and SEO.",
       "Built live job listings, career applications with CV upload, and contact forms that deliver enquiries to the company by email.",
     ],
-    image: { src: "/images/byte-innovations.webp", alt: "Byte Innovations corporate website: Build Beyond Limits", width: 1400, height: 787 },
+    image: {
+      src: "/images/byte-innovations.webp",
+      alt: "Byte Innovations corporate website: Build Beyond Limits",
+      width: 1400,
+      height: 787,
+    },
   },
   {
     slug: "expert-pos-landing",
+    summary:
+      "The bilingual Expert POS landing page that Sadat Numan designed and built for Byte Innovations' point-of-sale product, with a validated demo-request form, confirmation emails, SEO and mobile fixes.",
+    role: "Designer and developer",
+    context: "Byte Innovations product marketing",
+    year: "2026",
+    kind: "work",
+    schemaType: "WebSite",
+    features: [
+      {
+        title: "What I built",
+        items: [
+          "A new landing page in Bangla and English for the Expert POS point-of-sale product.",
+          "A validated demo-request form protected with Google reCAPTCHA, plus confirmation emails.",
+          "SEO improvements and mobile layout fixes.",
+        ],
+      },
+    ],
     category: "Professional · Live",
     highlights: ["Bangla & English", "Demo-request Form", "Confirmation Emails", "SEO & Mobile Fixes"],
     title: "Expert POS landing page",
@@ -123,10 +250,33 @@ export const workProjects: Project[] = [
     points: [
       "Designed and built the new Bangla and English landing page for the company’s point-of-sale product, with a validated demo-request form, confirmation emails, SEO and mobile fixes.",
     ],
-    image: { src: "/images/expert-pos.webp", alt: "Expert POS: sales, purchase, inventory and expense in one solution", width: 1400, height: 1091 },
+    image: {
+      src: "/images/expert-pos.webp",
+      alt: "Expert POS: sales, purchase, inventory and expense in one solution",
+      width: 1400,
+      height: 1091,
+    },
   },
   {
     slug: "ev-charging-tracker",
+    summary:
+      "EV Charging Tracker is an Android app, backend and admin panel that Sadat Numan is building alone at Byte Innovations for recording EV charging sessions and odometer readings.",
+    role: "Solo developer: Android app, backend and admin panel",
+    context: "Byte Innovations project",
+    year: "2026",
+    kind: "work",
+    schemaType: "SoftwareApplication",
+    features: [
+      {
+        title: "Scope",
+        items: [
+          "Android app in Flutter for recording EV charging sessions and odometer readings.",
+          "Python FastAPI backend with MongoDB Atlas.",
+          "Next.js admin panel.",
+          "Built from the Project Head's requirements and designs.",
+        ],
+      },
+    ],
     category: "Professional · Ongoing Development",
     highlights: ["Android App", "FastAPI Backend", "Admin Panel", "Solo Development"],
     title: "EV Charging Tracker",
@@ -161,6 +311,32 @@ export const research = [
 export const academicProjects: Project[] = [
   {
     slug: "doctor-tracker",
+    summary:
+      "Doctor Tracker is a bilingual online doctor appointment platform by Sadat Numan with admin analytics, doctor schedules, slot booking with five-minute holds, and online payment.",
+    role: "Full-stack developer",
+    context: "Academic project",
+    kind: "academic",
+    schemaType: "SoftwareApplication",
+    features: [
+      {
+        title: "Three roles, one sign-in page",
+        items: [
+          "Admin: manages doctors and patients with search, filters and pagination, plus an analytics dashboard.",
+          "Doctor: views schedules and bookings, manages their own patient list and sets consulting hours.",
+          "Patient: browses doctors by specialty, books a time slot and pays online (simulated).",
+        ],
+      },
+      {
+        title: "Engineering highlights",
+        items: [
+          "Five-minute slot holds during payment, released automatically, with database constraints that prevent double-booking.",
+          "Simulated card, bKash and Nagad payments with receipts and refunds.",
+          "English and Bangla throughout, including Bengali numbers and dates.",
+          "Short-lived tokens in secure cookies, automatic refresh and role checks on every request.",
+          "MongoDB indexes for search, filters and pagination; automated tests.",
+        ],
+      },
+    ],
     category: "Full-Stack · Healthcare",
     highlights: ["Bilingual", "Five-minute Slot Holds", "Online Payment", "Admin Analytics"],
     title: "Doctor Tracker: online doctor appointment platform",
@@ -174,10 +350,41 @@ export const academicProjects: Project[] = [
       "Built a bilingual appointment platform with admin analytics, doctor schedules, specialty browsing, slot booking, and online payment.",
       "Prevented double-booking using database constraints and five-minute slot holds; added secure sessions, indexed search, receipts, refunds, and tests.",
     ],
-    image: { src: "/images/doctor-tracker.webp", alt: "Doctor Tracker: see the right doctor without the waiting room queue", width: 1200, height: 630 },
+    image: {
+      src: "/images/doctor-tracker.webp",
+      alt: "Doctor Tracker: see the right doctor without the waiting room queue",
+      width: 1200,
+      height: 630,
+    },
   },
   {
     slug: "solix",
+    summary:
+      "Solix is a full-stack clothing e-commerce platform for Bangladesh that Sadat Numan developed and deployed alone, with storefront, checkout, order tracking and an RBAC admin studio.",
+    role: "Full-stack developer (independent)",
+    context: "Academic project",
+    kind: "academic",
+    schemaType: "SoftwareApplication",
+    features: [
+      {
+        title: "Customer experience",
+        items: [
+          "Product search, filters, sorting and pagination, with colour and size variants.",
+          "Cart, wishlist, recently viewed products and saved addresses.",
+          "Coupon validation and server-calculated checkout, Cash on Delivery and bKash / Nagad verification.",
+          "Order history, status timeline and courier tracking; cancellation, return and size-exchange requests.",
+        ],
+      },
+      {
+        title: "Admin and staff studio",
+        items: [
+          "Customer, Staff and Admin roles with permissions.",
+          "Product, variant, category and collection management with Cloudinary image uploads.",
+          "Inventory adjustments, low-stock monitoring and order fulfilment.",
+          "Coupon, review, return and support management, store settings and audit logs.",
+        ],
+      },
+    ],
     category: "Full-Stack · E-commerce",
     highlights: ["Cart & Checkout", "Order Tracking", "RBAC Admin Studio", "Audit Logs"],
     title: "Solix Clothing Brand: full-stack e-commerce platform",
@@ -194,6 +401,12 @@ export const academicProjects: Project[] = [
   },
   {
     slug: "newsarchive",
+    summary:
+      "NewsArchive is an ASP.NET Core MVC news management system by Sadat Numan built on a three-tier architecture with the Repository Pattern, dependency injection and role-based authentication.",
+    role: "Developer",
+    context: "Academic project",
+    kind: "academic",
+    schemaType: "SoftwareSourceCode",
     category: "Backend · Web Application",
     highlights: ["3-Tier Architecture", "Repository Pattern", "Dependency Injection", "Role-based Auth"],
     title: "NewsArchive: news management system",
@@ -206,6 +419,12 @@ export const academicProjects: Project[] = [
   },
   {
     slug: "university-admission",
+    summary:
+      "A University Admission Management System database by Sadat Numan in Oracle, with a normalized schema, PL/SQL packages, stored procedures and triggers.",
+    role: "Database developer",
+    context: "Academic project",
+    kind: "academic",
+    schemaType: "SoftwareSourceCode",
     category: "Database · Oracle",
     highlights: ["Normalized Schema", "PL/SQL Packages", "Stored Procedures", "Triggers"],
     title: "University Admission Management System",
@@ -218,6 +437,12 @@ export const academicProjects: Project[] = [
   },
   {
     slug: "ai-content-detection",
+    summary:
+      "An NLP project by Sadat Numan that uses pretrained BERT and RoBERTa models to tell AI-generated text from human-written text, compared on accuracy, precision, recall and F1-score.",
+    role: "Developer",
+    context: "Academic project",
+    kind: "academic",
+    schemaType: "SoftwareSourceCode",
     category: "NLP · Machine Learning",
     highlights: ["BERT & RoBERTa", "Text Classification", "Precision / Recall / F1", "Model Comparison"],
     title: "AI Content Detection using BERT and RoBERTa",
@@ -235,7 +460,10 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Frontend & mobile", items: ["React", "Next.js", "Vue 3", "Flutter", "HTML5", "CSS3", "Tailwind CSS"] },
   { group: "Backend", items: ["NestJS", "Laravel", "Node.js", "FastAPI", "ASP.NET Core MVC", "REST APIs", "JWT", "RBAC"] },
   { group: "Data & ORM", items: ["PostgreSQL", "MySQL", "MongoDB", "Oracle Database", "SQL Server", "Prisma", "Eloquent"] },
-  { group: "Tools & platforms", items: ["Git", "GitHub", "GitHub Actions", "Jenkins", "Docker", "Postman", "Vercel", "Cloudflare", "DigitalOcean", "Terminal"] },
+  {
+    group: "Tools & platforms",
+    items: ["Git", "GitHub", "GitHub Actions", "Jenkins", "Docker", "Postman", "Vercel", "Cloudflare", "DigitalOcean", "Terminal"],
+  },
   { group: "Operating systems", items: ["macOS (Unix-based)", "Windows 11"] },
 ];
 
@@ -382,3 +610,13 @@ export const skillLogos: Record<string, string> = {
   "macOS (Unix-based)": "apple",
   "Windows 11": "windows11",
 };
+
+export const allProjects: Project[] = [...workProjects, ...academicProjects];
+export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug);
+
+export const stats = [
+  { value: "5", label: "Products at Byte Innovations" },
+  { value: "5", label: "Academic projects" },
+  { value: "2", label: "Research works" },
+  { value: "3.68", label: "CGPA at AIUB" },
+];
