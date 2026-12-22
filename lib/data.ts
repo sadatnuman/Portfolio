@@ -132,9 +132,9 @@ export const workProjects: Project[] = [
     ],
     image: {
       src: "/images/expert-ats.webp",
-      alt: "Expert ATS: hire faster with one workspace for jobs, candidates and interviews",
-      width: 1200,
-      height: 630,
+      alt: "Expert ATS homepage: applicant tracking system and recruitment software built for Bangladesh",
+      width: 2400,
+      height: 1260,
     },
   },
   {

@@ -76,7 +76,7 @@ export function ProjectCard({ p, featured = false, headingLevel = 3 }: { p: Proj
         featured ? "md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:items-stretch" : ""
       }`}
     >
-      <Link href={url} tabIndex={-1} aria-hidden="true" className={`relative block overflow-hidden ${featured ? "bg-[#0f172b] md:h-full" : ""}`}>
+      <Link href={url} tabIndex={-1} aria-hidden="true" className={`relative block overflow-hidden ${featured ? "md:flex md:h-full md:items-center md:bg-surface/40 md:p-6" : ""}`}>
         {p.image ? (
           <Image
             src={p.image.src}
@@ -84,7 +84,7 @@ export function ProjectCard({ p, featured = false, headingLevel = 3 }: { p: Proj
             width={p.image.width}
             height={p.image.height}
             sizes={featured ? "(min-width: 768px) 600px, 100vw" : "(min-width: 768px) 540px, 100vw"}
-            className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${featured ? "aspect-[1200/630] md:aspect-auto md:h-full md:object-contain" : "aspect-[1200/630]"}`}
+            className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${featured ? "aspect-[1200/630] md:rounded-xl md:border md:border-border md:shadow-xl md:shadow-black/30" : "aspect-[1200/630]"}`}
           />
         ) : (
           <div className="relative flex aspect-[1200/630] h-full w-full items-center justify-center overflow-hidden bg-surface">
