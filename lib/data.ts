@@ -131,7 +131,7 @@ export const workProjects: Project[] = [
       "Added AI-assisted CV reading and advisory candidate matching in which recruiters make every decision; deployed the product myself and took it live on 10 November 2026.",
     ],
     image: {
-      src: "/images/expert-ats.webp",
+      src: "/images/expert-ats-home.webp",
       alt: "Expert ATS homepage: applicant tracking system and recruitment software built for Bangladesh",
       width: 2400,
       height: 1260,
@@ -287,7 +287,7 @@ export const workProjects: Project[] = [
       "Developing the Android app, backend and admin panel alone from the Project Head’s requirements and designs, for recording EV charging sessions and odometer readings.",
     ],
     image: {
-      src: "/images/ev-charging-tracker.webp",
+      src: "/images/ev-charging-tracker-app.webp",
       alt: "EV Charging Tracker Android app home screen showing charging sessions, charging time and recent charging history",
       width: 2400,
       height: 1260,
