@@ -131,8 +131,8 @@ export const workProjects: Project[] = [
       "Added AI-assisted CV reading and advisory candidate matching in which recruiters make every decision; deployed the product myself and took it live on 10 November 2026.",
     ],
     image: {
-      src: "/images/expert-ats-home.webp",
-      alt: "Expert ATS homepage: applicant tracking system and recruitment software built for Bangladesh",
+      src: "/images/expert-ats-dark.webp",
+      alt: "Expert ATS homepage in night mode: applicant tracking system and recruitment software built for Bangladesh",
       width: 2400,
       height: 1260,
     },
