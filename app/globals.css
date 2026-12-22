@@ -40,6 +40,19 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* clip (not hidden) stops sideways scrolling on iOS Safari without breaking position: sticky */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  @supports not (overflow: clip) {
+    html,
+    body {
+      overflow-x: hidden;
+    }
   }
   body {
     background: var(--color-background);

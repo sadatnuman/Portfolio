@@ -6,6 +6,7 @@ import { Socials, ext } from "@/components/ui";
 
 const sections = [
   { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
   { href: "/#skills", label: "Skills" },

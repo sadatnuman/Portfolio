@@ -89,7 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Enables scroll-reveal styles only when JavaScript runs */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      <body className="relative min-h-screen bg-background text-foreground">
         <a
           href="#main"
           className="sr-only z-[70] rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4"

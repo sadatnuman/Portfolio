@@ -8,12 +8,15 @@ import {
   ArrowUpRightIcon,
   AwardIcon,
   BriefcaseIcon,
+  CodeIcon,
   DownloadIcon,
   EyeIcon,
   GradIcon,
   MailIcon,
   MapPinIcon,
+  PhoneAppIcon,
   PhoneIcon,
+  SearchIcon,
   SendIcon,
   UsersIcon,
   WhatsappIcon,
@@ -51,6 +54,47 @@ const facts: [string, React.ReactNode][] = [
   ["Based in", profile.location],
 ];
 
+const services = [
+  {
+    Icon: CodeIcon,
+    title: "Full-stack web apps",
+    text: "Multi-page products with sign-in, roles, dashboards and REST APIs, in Next.js with NestJS or Laravel.",
+    proof: "See Expert ATS",
+    href: "/projects/expert-ats",
+  },
+  {
+    Icon: BriefcaseIcon,
+    title: "HR and business systems",
+    text: "Attendance with a location check, leave approvals, payroll with Bangladesh income tax, payslips and PDF certificates.",
+    proof: "See SHOCHOL HRMS",
+    href: "/projects/shochol-hrms",
+  },
+  {
+    Icon: SearchIcon,
+    title: "Fast, findable websites",
+    text: "Company sites and landing pages built from Figma, with forms that email you, Google Analytics and SEO set up.",
+    proof: "See Byte Innovations site",
+    href: "/projects/byte-innovations-website",
+  },
+  {
+    Icon: PhoneAppIcon,
+    title: "Mobile apps and APIs",
+    text: "Android apps in Flutter with a FastAPI backend, MongoDB and a Next.js admin panel to manage the data.",
+    proof: "See EV Charging Tracker",
+    href: "/projects/ev-charging-tracker",
+  },
+];
+
+const process = [
+  {
+    title: "Understand the need",
+    text: "I turn your requirements, or your designer's Figma files, into a clear list of screens and features.",
+  },
+  { title: "Design the system", text: "Database, API and roles are planned before code, so the product can grow without a rewrite." },
+  { title: "Build and test", text: "Working versions you can click through early, in English and Bangla when your users need both." },
+  { title: "Deploy and support", text: "I put it live on Vercel, DigitalOcean or Docker, with analytics and SEO in place from day one." },
+];
+
 export default function Home() {
   const jsonLd = buildJsonLd();
   const [featured, ...restWork] = workProjects;
@@ -86,7 +130,7 @@ export default function Home() {
                 </span>
                 {profile.role} at {profile.company}
               </a>
-              <h1 id="hero-title" className="mt-6 font-display text-5xl leading-[1.05] font-bold md:text-6xl lg:text-7xl">
+              <h1 id="hero-title" className="mt-6 font-display text-5xl leading-[1.05] font-bold lg:text-6xl xl:text-7xl">
                 MD. Nazmus
                 <br />
                 Sadat <span className="text-gradient">Numan</span>
@@ -95,15 +139,15 @@ export default function Home() {
                 <Typed words={typedRoles} />
               </p>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                Software engineer in Dhaka building full-stack products at{" "}
+                I take products from first design to live deployment. At{" "}
                 <a href={profile.companyUrl} {...ext} className="font-medium text-foreground hover:text-primary">
                   Byte Innovations
-                </a>
-                . I designed, built and deployed the{" "}
+                </a>{" "}
+                I designed, built and launched the{" "}
                 <Link href="/projects/expert-ats" className="font-medium text-foreground hover:text-primary">
                   Expert ATS
                 </Link>{" "}
-                recruitment platform and extended{" "}
+                recruitment platform, which went live on 10 November 2026, and added payroll with Bangladesh income tax to{" "}
                 <Link href="/projects/shochol-hrms" className="font-medium text-foreground hover:text-primary">
                   SHOCHOL HRMS
                 </Link>
@@ -114,7 +158,7 @@ export default function Home() {
                   href="#contact"
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3 text-sm font-medium text-primary-foreground glow-blue transition-transform hover:scale-105"
                 >
-                  <SendIcon /> Contact Me
+                  <SendIcon /> Work with me
                 </a>
                 <PreviewButton
                   fileId={profile.cvId}
@@ -217,8 +261,55 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Services: what I can build, each backed by a shipped project */}
+        <section id="services" aria-labelledby="services-title" className="relative py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeading kicker="What I build" title="Software that" accent="goes live" id="services-title">
+              <p className="mt-4 text-muted-foreground">
+                Every service below is backed by a product I have already built. Open the case study to see the work.
+              </p>
+            </SectionHeading>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {services.map(({ Icon, title, text, proof, href }) => (
+                <article
+                  key={title}
+                  className="reveal group relative flex flex-col rounded-2xl glass p-6 transition-all hover:-translate-y-1 hover:border-primary/40"
+                >
+                  <span
+                    className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
+                    aria-hidden="true"
+                  >
+                    <Icon />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  <Link
+                    href={href}
+                    className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-primary after:absolute after:inset-0 after:content-[''] hover:underline"
+                  >
+                    {proof} <ArrowUpRightIcon className="h-4 w-4" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+
+            <div className="reveal mt-16 rounded-2xl glass p-6 md:p-8">
+              <h3 className="font-display text-xl font-bold">How I work</h3>
+              <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {process.map((step, i) => (
+                  <li key={step.title} className="relative">
+                    <span className="font-mono text-sm text-primary">{String(i + 1).padStart(2, "0")}</span>
+                    <p className="mt-2 font-display font-semibold">{step.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
         {/* Experience */}
-        <section id="experience" aria-labelledby="experience-title" className="relative py-24">
+        <section id="experience" aria-labelledby="experience-title" className="relative border-y border-border bg-surface/20 py-24">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeading kicker="Experience" title="Where I" accent="work" id="experience-title" />
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.6fr]">
@@ -316,7 +407,7 @@ export default function Home() {
         </section>
 
         {/* Projects */}
-        <section id="projects" aria-labelledby="projects-title" className="relative border-t border-border bg-surface/20 py-24">
+        <section id="projects" aria-labelledby="projects-title" className="relative py-24">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeading kicker="Selected Work" title="Academic" accent="projects" id="projects-title">
               <p className="mt-4 text-muted-foreground">
@@ -598,10 +689,11 @@ export default function Home() {
                     <span className="h-px w-8 bg-primary" aria-hidden="true" /> Get in touch
                   </p>
                   <h2 id="contact-title" className="font-display text-4xl font-bold md:text-5xl">
-                    Let&apos;s <span className="text-gradient">build something</span>
+                    Have a role or a product to build? <span className="text-gradient">Let&apos;s talk.</span>
                   </h2>
                   <p className="mt-4 max-w-md text-muted-foreground">
-                    Have a software engineering project, role, or collaboration in mind? Email or WhatsApp me and I will get back to you.
+                    Tell me what you need built or the role you are hiring for. Email or WhatsApp me with a few lines and I will reply with
+                    next steps. Based in Dhaka (GMT+6).
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <a

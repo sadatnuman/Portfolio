@@ -8,9 +8,9 @@ import { useEffect, useState } from "react";
 const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];

@@ -76,7 +76,12 @@ export function ProjectCard({ p, featured = false, headingLevel = 3 }: { p: Proj
         featured ? "md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:items-stretch" : ""
       }`}
     >
-      <Link href={url} tabIndex={-1} aria-hidden="true" className={`relative block overflow-hidden ${featured ? "md:flex md:h-full md:items-center md:bg-surface/40 md:p-6" : ""}`}>
+      <Link
+        href={url}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`relative block overflow-hidden ${featured ? "md:flex md:h-full md:items-center md:bg-surface/40 md:p-6" : ""}`}
+      >
         {p.image ? (
           <Image
             src={p.image.src}

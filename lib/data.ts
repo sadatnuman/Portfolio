@@ -33,7 +33,7 @@ export const profile = {
 };
 
 export const description =
-  "MD. Nazmus Sadat Numan is an Associate Software Engineer at Byte Innovations in Dhaka, Bangladesh. He built and deployed Expert ATS, extended SHOCHOL HRMS, and works across Next.js, NestJS, Laravel, PostgreSQL and MongoDB.";
+  "Associate Software Engineer at Byte Innovations, Dhaka. I design, build and launch full-stack products like Expert ATS and SHOCHOL HRMS.";
 
 export type Project = {
   slug: string;
@@ -621,8 +621,8 @@ export const allProjects: Project[] = [...workProjects, ...academicProjects];
 export const getProject = (slug: string) => allProjects.find((p) => p.slug === slug);
 
 export const stats = [
-  { value: "5", label: "Products at Byte Innovations" },
-  { value: "5", label: "Academic projects" },
-  { value: "2", label: "Research works" },
+  { value: "5", label: "Products built at Byte Innovations" },
+  { value: "10", label: "Projects with case studies" },
+  { value: "10 Nov", label: "Expert ATS went live (2026)" },
   { value: "3.68", label: "CGPA at AIUB" },
 ];
