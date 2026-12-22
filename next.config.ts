@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/cv",
-        destination: "https://drive.google.com/file/d/1evLbSPrZdb4IKjsPAWE_IbuGHNQezZaS/view?usp=sharing",
+        destination: "https://drive.google.com/file/d/1b19kNNy8b4txH8GtFEFNpIq__-BmNWRd/view?usp=sharing",
         permanent: false,
       },
       { source: "/resume", destination: "/cv", permanent: true },

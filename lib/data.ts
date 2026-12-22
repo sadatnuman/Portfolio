@@ -5,7 +5,7 @@ export const siteUrl = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
 ).replace(/\/$/, "");
 
-const CV_ID = "1evLbSPrZdb4IKjsPAWE_IbuGHNQezZaS";
+const CV_ID = "1b19kNNy8b4txH8GtFEFNpIq__-BmNWRd";
 
 export const profile = {
   name: "MD. Nazmus Sadat Numan",
