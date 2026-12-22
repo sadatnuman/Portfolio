@@ -286,6 +286,12 @@ export const workProjects: Project[] = [
     points: [
       "Developing the Android app, backend and admin panel alone from the Project Head’s requirements and designs, for recording EV charging sessions and odometer readings.",
     ],
+    image: {
+      src: "/images/ev-charging-tracker.webp",
+      alt: "EV Charging Tracker Android app home screen showing charging sessions, charging time and recent charging history",
+      width: 2400,
+      height: 1260,
+    },
   },
 ];
 
